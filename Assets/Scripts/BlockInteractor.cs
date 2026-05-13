@@ -9,6 +9,12 @@ public class BlockInteractor : MonoBehaviour
     public LayerMask blockMask;
 
     public GameObject blockPrefab;
+    public GameObject blockOutline;
+
+    void Start()
+    {
+        blockOutline.SetActive(false);
+    }
 
     void Update()
     {
@@ -30,6 +36,12 @@ public class BlockInteractor : MonoBehaviour
             reachDistance,
             blockMask))
         {
+            // BlockOutline
+            blockOutline.SetActive(true);
+
+            blockOutline.transform.position =
+                hit.collider.transform.position;
+
             Debug.DrawRay(
                 ray.origin,
                 ray.direction * hit.distance,
@@ -53,6 +65,10 @@ public class BlockInteractor : MonoBehaviour
                     Quaternion.identity
                 );
             }
+        }
+        else
+        {
+            blockOutline.SetActive(false);
         }
     }
 }
