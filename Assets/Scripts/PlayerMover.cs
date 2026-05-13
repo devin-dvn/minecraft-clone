@@ -15,6 +15,34 @@ public class PlayerMover : MonoBehaviour
 
     private float xRotation = 0f;
 
+    public LayerMask groundMask;
+    public float groundCheckDistance = 0.2f;
+    private bool isGrounded;
+
+    void CheckGround()
+    {
+        isGrounded = Physics.Raycast(
+            transform.position,
+            Vector3.down,
+            groundCheckDistance,
+            groundMask
+        );
+    }
+
+    void OnDrawGizmos()
+    {
+        Debug.Log("OnDrawGizmos Called");
+        Gizmos.color = Color.red;
+
+        Gizmos.DrawLine(
+            transform.position,
+            transform.position +
+            Vector3.down * groundCheckDistance
+        );
+
+        //Gizmos.DrawSphere(transform.position, 1f);
+    }
+
     void Start()
     {
         controller = GetComponent<CharacterController>();
@@ -25,6 +53,7 @@ public class PlayerMover : MonoBehaviour
 
     void Update()
     {
+        CheckGround();
         Move();
         Look();
     }
@@ -40,7 +69,7 @@ public class PlayerMover : MonoBehaviour
 
         controller.Move(move * moveSpeed * Time.deltaTime);
 
-        if (controller.isGrounded)
+        if (isGrounded)
         {
             velocity.y = -1f;
 
