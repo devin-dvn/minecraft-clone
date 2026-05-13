@@ -31,7 +31,7 @@ public class PlayerMover : MonoBehaviour
 
     void OnDrawGizmos()
     {
-        Debug.Log("OnDrawGizmos Called");
+        //Debug.Log("OnDrawGizmos Called");
         Gizmos.color = Color.red;
 
         Gizmos.DrawLine(
